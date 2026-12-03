@@ -79,6 +79,11 @@ class ActivityScreen : Activity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        FinTrustSettings.applyScreenPrivacy(this)
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
         outState.putString("page", page.name)
         outState.putString("receipt_reference", receiptReference)
@@ -95,6 +100,11 @@ class ActivityScreen : Activity() {
         content.removeAllViews()
         content.contentDescription = page.description
         content.addView(label(page.title, 24, ink, bold = true))
+        if (page == Page.ACTIVITY) {
+            content.addSpaced(action("Explore FinTrust", primary = false) {
+                startActivity(Intent(this, ProductsScreen::class.java))
+            }, 14)
+        }
         val snapshot = account
         if (snapshot == null) {
             content.addSpaced(label(emptyMessage, 15, muted), 24)

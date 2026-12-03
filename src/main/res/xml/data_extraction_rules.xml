@@ -2,8 +2,12 @@
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="offline_activity.xml" />
+        <exclude domain="sharedpref" path="product_settings.xml" />
+        <exclude domain="sharedpref" path="ConnectivityScreen.xml" />
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="offline_activity.xml" />
+        <exclude domain="sharedpref" path="product_settings.xml" />
+        <exclude domain="sharedpref" path="ConnectivityScreen.xml" />
     </device-transfer>
 </data-extraction-rules>
