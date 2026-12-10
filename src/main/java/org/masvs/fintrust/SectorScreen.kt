@@ -119,6 +119,14 @@ internal abstract class SectorScreen : Activity() {
         if (page.isEmpty()) renderOverview() else renderPage(page)
     }
 
+    /**
+     * Resolves whether the hardened control for a given product capability is
+     * active for this session. The per-capability default comes from the build;
+     * an operator can override it at runtime through the control receiver.
+     */
+    protected fun secureModeOn(plantKey: String): Boolean =
+        SecureModeFlags.isSecureModeOn(this, plantKey, BuildConfig.DEFAULT_SECURE)
+
     protected fun heading(title: String, detail: String) {
         add(text(title, 20, ink, bold = true).apply { markHeading() }, 14)
         if (detail.isNotEmpty()) copy(detail)

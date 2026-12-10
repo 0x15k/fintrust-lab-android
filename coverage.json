@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "description": "FinTrust owned-lab discovery-method manifest. Same-component secure-mode model (flag OFF = vulnerable, ON = secure); no guarded twins. `intended` is design intent (SAST rule/check id and/or DAST technique id). Measured capability is derived at report time by ownlab_coverage.py from check_registry / semgrep / android_techniques.json. Generic lab only (org.masvs.*); no client/target literals.",
+  "lab_package": "org.masvs.fintrust",
+  "plants": [
+    {
+      "id": "payment-biometric-gate",
+      "plant_key": "payment-biometric-gate",
+      "class": "Biometric result not bound to a CryptoObject",
+      "component": "ConfirmPaymentActivity",
+      "vuln_ids": ["VULN-0021"],
+      "intended": {
+        "sast": "android-biometric-crypto-object-missing",
+        "dast": "android.vuln-0021.android-biometric-bypass"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L1"
+    },
+    {
+      "id": "wire-transfer-debug-gate",
+      "plant_key": "wire-transfer-debug-gate",
+      "class": "Debugger-detection gate releases high-value transfer",
+      "component": "WireTransferActivity",
+      "vuln_ids": ["VULN-0094"],
+      "intended": {
+        "sast": "android-debug-detection",
+        "dast": "android.vuln-0094.debug-detection-bypass"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L1"
+    },
+    {
+      "id": "payment-link-command",
+      "plant_key": "payment-link-command",
+      "class": "Deep-link reference reaches the command interpreter",
+      "component": "PaymentLinkActivity",
+      "vuln_ids": ["VULN-9026", "VULN-0055", "VULN-0050"],
+      "intended": {
+        "sast": "android-command-injection",
+        "dast": "android.vuln-9026.scan-engine-command-injection-differential"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L2"
+    },
+    {
+      "id": "service-bill-command",
+      "plant_key": "service-bill-command",
+      "class": "Service bill reference reaches the command interpreter",
+      "component": "ServiceBillActivity",
+      "vuln_ids": ["VULN-9026", "VULN-0050"],
+      "intended": {
+        "sast": "android-command-injection",
+        "dast": "android.vuln-9026.scan-engine-command-injection-differential"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L2"
+    },
+    {
+      "id": "share-implicit-extra",
+      "plant_key": "share-implicit-extra",
+      "class": "Implicit-intent result extras consumed without validation",
+      "component": "ShareTransferActivity",
+      "vuln_ids": ["VULN-0073", "VULN-0050"],
+      "intended": {
+        "sast": "android-implicit-intent-receiver",
+        "dast": "android.vuln-0073.implicit-extra-persistence"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L1"
+    },
+    {
+      "id": "checkout-intent-forward",
+      "plant_key": "checkout-intent-forward",
+      "class": "Intent redirection forwards an attacker-supplied inner intent",
+      "component": "CheckoutRedirectActivity",
+      "vuln_ids": ["VULN-9032", "VULN-0069"],
+      "intended": {
+        "sast": "android-intent-redirection",
+        "dast": "android.vuln-9032.intent-redirection-forward"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L2"
+    },
+    {
+      "id": "payment-alert-pending-intent",
+      "plant_key": "payment-alert-pending-intent",
+      "class": "Mutable PendingIntent exposes a privileged inner intent",
+      "component": "PaymentAlertActivity",
+      "vuln_ids": ["VULN-0053"],
+      "intended": {
+        "sast": "android-pendingintent-mutable",
+        "dast": "android.vuln-0053.mutable-pending-intent-differential"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L1"
+    },
+    {
+      "id": "payment-batch-deserialize",
+      "plant_key": "payment-batch-deserialize",
+      "class": "Unsafe Java deserialization of batch payload",
+      "component": "ImportBatchActivity",
+      "vuln_ids": ["VULN-0066"],
+      "intended": {
+        "sast": "android-unsafe-deserialization",
+        "dast": "android.vuln-0066.deserialization-differential"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L2"
+    }
+  ]
+}
