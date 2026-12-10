@@ -33,6 +33,7 @@ internal class RegisterActivity : SectorScreen() {
             }
             AuthStore.storeSecret(
                 this,
+                user,
                 secret,
                 secureModeOn(SecureModeFlags.PLANT_REGISTER_CREDENTIAL_AT_REST),
             )

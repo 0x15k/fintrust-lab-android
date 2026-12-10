@@ -10,6 +10,9 @@ import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.IvParameterSpec
+import javax.crypto.spec.SecretKeySpec
+import org.json.JSONObject
 
 /**
  * Local account store backing the sign-in and registration flows. Holds the
@@ -81,32 +84,36 @@ internal object AuthStore {
     }
 
     /**
-     * Persists a sign-in secret for later unlock.
+     * Persists the "remember me" sign-in record for a later unlock.
      *
-     * Legacy path: wraps the secret with a build-embedded key through a
-     * reversible byte transform and stores the result in shared preferences, so
-     * anyone who recovers the key from the package can reverse it.
+     * Legacy path: encrypts the record with AES/CBC under a key compiled into the
+     * app, so anyone who decompiles the package recovers the key and decrypts the
+     * stored credentials.
      *
      * Hardened path: encrypts with an AES-GCM key generated inside the hardware
      * keystore that never leaves the TEE; only ciphertext and the IV are stored.
      */
-    fun storeSecret(context: Context, secret: String, secureOn: Boolean) {
+    fun storeSecret(context: Context, username: String, secret: String, secureOn: Boolean) {
         val prefs = context.getSharedPreferences(CRED_PREFS, Context.MODE_PRIVATE)
-        if (secureOn) {
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.ENCRYPT_MODE, keystoreKey())
-            val ciphertext = cipher.doFinal(secret.toByteArray(Charsets.UTF_8))
-            prefs.edit()
-                .putString("secret", Base64.encodeToString(ciphertext, Base64.NO_WRAP))
-                .putString("iv", Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
-                .apply()
+        val record = JSONObject()
+            .put("username", username)
+            .put("password", secret)
+            .put("remember", true)
+            .put("issued_at", System.currentTimeMillis())
+            .toString()
+            .toByteArray(Charsets.UTF_8)
+        val cipher = if (secureOn) {
+            Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, keystoreKey()) }
         } else {
-            val wrapped = xorTransform(secret.toByteArray(Charsets.UTF_8), EMBEDDED_KEY)
-            prefs.edit()
-                .putString("secret", Base64.encodeToString(wrapped, Base64.NO_WRAP))
-                .remove("iv")
-                .apply()
+            Cipher.getInstance("AES/CBC/PKCS5Padding").apply {
+                init(Cipher.ENCRYPT_MODE, SecretKeySpec(LEGACY_RECORD_KEY.toByteArray(Charsets.UTF_8), "AES"))
+            }
         }
+        val ciphertext = cipher.doFinal(record)
+        prefs.edit()
+            .putString("secret", Base64.encodeToString(ciphertext, Base64.NO_WRAP))
+            .putString("iv", Base64.encodeToString(cipher.iv, Base64.NO_WRAP))
+            .apply()
     }
 
     /** Recovers the persisted secret (used by the unlock path and by tests). */
@@ -114,20 +121,24 @@ internal object AuthStore {
         val prefs = context.getSharedPreferences(CRED_PREFS, Context.MODE_PRIVATE)
         val stored = prefs.getString("secret", null) ?: return null
         val bytes = Base64.decode(stored, Base64.NO_WRAP)
-        return if (secureOn) {
-            val iv = Base64.decode(prefs.getString("iv", "") ?: "", Base64.NO_WRAP)
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.DECRYPT_MODE, keystoreKey(), GCMParameterSpec(GCM_TAG_BITS, iv))
-            String(cipher.doFinal(bytes), Charsets.UTF_8)
+        val iv = Base64.decode(prefs.getString("iv", "") ?: "", Base64.NO_WRAP)
+        val cipher = if (secureOn) {
+            Cipher.getInstance("AES/GCM/NoPadding").apply {
+                init(Cipher.DECRYPT_MODE, keystoreKey(), GCMParameterSpec(GCM_TAG_BITS, iv))
+            }
         } else {
-            String(xorTransform(bytes, EMBEDDED_KEY), Charsets.UTF_8)
+            Cipher.getInstance("AES/CBC/PKCS5Padding").apply {
+                init(
+                    Cipher.DECRYPT_MODE,
+                    SecretKeySpec(LEGACY_RECORD_KEY.toByteArray(Charsets.UTF_8), "AES"),
+                    IvParameterSpec(iv),
+                )
+            }
         }
+        return String(cipher.doFinal(bytes), Charsets.UTF_8)
     }
 
-    private val EMBEDDED_KEY = byteArrayOf(0x4b, 0x3a, 0x19, 0x55, 0x2c, 0x61, 0x7f, 0x08)
-
-    private fun xorTransform(data: ByteArray, key: ByteArray): ByteArray =
-        ByteArray(data.size) { (data[it].toInt() xor key[it % key.size].toInt()).toByte() }
+    private const val LEGACY_RECORD_KEY = "7c2f9a41e0b35d86c4a1f07e92d3b658"
 
     private fun keystoreKey(): SecretKey {
         val keystore = KeyStore.getInstance(ANDROID_KEYSTORE).apply { load(null) }

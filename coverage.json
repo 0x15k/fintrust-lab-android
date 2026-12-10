@@ -164,14 +164,14 @@
     {
       "id": "register-credential-at-rest",
       "plant_key": "register-credential-at-rest",
-      "class": "Credential secret wrapped with a build-embedded key and stored in SharedPreferences",
+      "class": "Remember-me credential record encrypted with an app-embedded AES key and stored in SharedPreferences",
       "component": "RegisterActivity",
       "vuln_ids": [
-        "VULN-9107"
+        "VULN-0013"
       ],
       "intended": {
-        "sast": "android-plaintext-credential-storage",
-        "dast": "android.vuln-9107.plaintext-credential-storage-differential"
+        "sast": "android-hardcoded-secretkeyspec",
+        "dast": "android.vuln-0013.hardcoded-key-decryption-differential"
       },
       "device_confirmed": false,
       "analyst_ratified": false,
