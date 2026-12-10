@@ -8,7 +8,9 @@
       "plant_key": "payment-biometric-gate",
       "class": "Biometric result not bound to a CryptoObject",
       "component": "ConfirmPaymentActivity",
-      "vuln_ids": ["VULN-0021"],
+      "vuln_ids": [
+        "VULN-0021"
+      ],
       "intended": {
         "sast": "android-biometric-crypto-object-missing",
         "dast": "android.vuln-0021.android-biometric-bypass"
@@ -23,7 +25,9 @@
       "plant_key": "wire-transfer-debug-gate",
       "class": "Debugger-detection gate releases high-value transfer",
       "component": "WireTransferActivity",
-      "vuln_ids": ["VULN-0094"],
+      "vuln_ids": [
+        "VULN-0094"
+      ],
       "intended": {
         "sast": "android-debug-detection",
         "dast": "android.vuln-0094.debug-detection-bypass"
@@ -38,7 +42,11 @@
       "plant_key": "payment-link-command",
       "class": "Deep-link reference reaches the command interpreter",
       "component": "PaymentLinkActivity",
-      "vuln_ids": ["VULN-9026", "VULN-0055", "VULN-0050"],
+      "vuln_ids": [
+        "VULN-9026",
+        "VULN-0055",
+        "VULN-0050"
+      ],
       "intended": {
         "sast": "android-command-injection",
         "dast": "android.vuln-9026.scan-engine-command-injection-differential"
@@ -53,7 +61,10 @@
       "plant_key": "service-bill-command",
       "class": "Service bill reference reaches the command interpreter",
       "component": "ServiceBillActivity",
-      "vuln_ids": ["VULN-9026", "VULN-0050"],
+      "vuln_ids": [
+        "VULN-9026",
+        "VULN-0050"
+      ],
       "intended": {
         "sast": "android-command-injection",
         "dast": "android.vuln-9026.scan-engine-command-injection-differential"
@@ -68,7 +79,10 @@
       "plant_key": "share-implicit-extra",
       "class": "Implicit-intent result extras consumed without validation",
       "component": "ShareTransferActivity",
-      "vuln_ids": ["VULN-0073", "VULN-0050"],
+      "vuln_ids": [
+        "VULN-0073",
+        "VULN-0050"
+      ],
       "intended": {
         "sast": "android-implicit-intent-receiver",
         "dast": "android.vuln-0073.implicit-extra-persistence"
@@ -83,7 +97,10 @@
       "plant_key": "checkout-intent-forward",
       "class": "Intent redirection forwards an attacker-supplied inner intent",
       "component": "CheckoutRedirectActivity",
-      "vuln_ids": ["VULN-9032", "VULN-0069"],
+      "vuln_ids": [
+        "VULN-9032",
+        "VULN-0069"
+      ],
       "intended": {
         "sast": "android-intent-redirection",
         "dast": "android.vuln-9032.intent-redirection-forward"
@@ -98,7 +115,9 @@
       "plant_key": "payment-alert-pending-intent",
       "class": "Mutable PendingIntent exposes a privileged inner intent",
       "component": "PaymentAlertActivity",
-      "vuln_ids": ["VULN-0053"],
+      "vuln_ids": [
+        "VULN-0053"
+      ],
       "intended": {
         "sast": "android-pendingintent-mutable",
         "dast": "android.vuln-0053.mutable-pending-intent-differential"
@@ -113,7 +132,9 @@
       "plant_key": "payment-batch-deserialize",
       "class": "Unsafe Java deserialization of batch payload",
       "component": "ImportBatchActivity",
-      "vuln_ids": ["VULN-0066"],
+      "vuln_ids": [
+        "VULN-0066"
+      ],
       "intended": {
         "sast": "android-unsafe-deserialization",
         "dast": "android.vuln-0066.deserialization-differential"
@@ -122,6 +143,40 @@
       "analyst_ratified": false,
       "sector": "payments",
       "level": "L2"
+    },
+    {
+      "id": "login-auth-sql-injection",
+      "plant_key": "login-auth-sql-injection",
+      "class": "Local SQLite auth query built by string concatenation behind a bypassable blocklist",
+      "component": "LoginActivity",
+      "vuln_ids": [
+        "VULN-0067"
+      ],
+      "intended": {
+        "sast": "android-sql-injection-risk",
+        "dast": "android.local-sqli-differential"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "onboarding",
+      "level": "L1"
+    },
+    {
+      "id": "register-credential-at-rest",
+      "plant_key": "register-credential-at-rest",
+      "class": "Credential secret wrapped with a build-embedded key and stored in SharedPreferences",
+      "component": "RegisterActivity",
+      "vuln_ids": [
+        "VULN-9107"
+      ],
+      "intended": {
+        "sast": "android-plaintext-credential-storage",
+        "dast": "android.vuln-9107.plaintext-credential-storage-differential"
+      },
+      "device_confirmed": false,
+      "analyst_ratified": false,
+      "sector": "onboarding",
+      "level": "L1"
     }
   ]
 }

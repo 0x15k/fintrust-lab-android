@@ -49,13 +49,17 @@
                 <action android:name="org.masvs.fixture.SET_SECURE_MODE" />
             </intent-filter>
         </receiver>
+        <activity android:name=".ActivityScreen" android:exported="false" />
+
+        <!-- Onboarding & Auth -->
         <activity
-            android:name=".ActivityScreen"
+            android:name=".LoginActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity android:name=".RegisterActivity" android:exported="false" />
     </application>
 </manifest>
