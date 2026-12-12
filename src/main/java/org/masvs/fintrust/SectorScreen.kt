@@ -127,6 +127,18 @@ internal abstract class SectorScreen : Activity() {
     protected fun secureModeOn(plantKey: String): Boolean =
         SecureModeFlags.isSecureModeOn(this, plantKey, BuildConfig.DEFAULT_SECURE)
 
+    /**
+     * Reads a query parameter from an inbound deep-link URI. An opaque
+     * (non-hierarchical) URI carries no query component, so it resolves to null
+     * instead of throwing UnsupportedOperationException — a malformed or opaque
+     * link must not crash the screen.
+     */
+    protected fun linkParam(name: String): String? {
+        val data = intent?.data ?: return null
+        if (!data.isHierarchical) return null
+        return data.getQueryParameter(name)
+    }
+
     protected fun heading(title: String, detail: String) {
         add(text(title, 20, ink, bold = true).apply { markHeading() }, 14)
         if (detail.isNotEmpty()) copy(detail)

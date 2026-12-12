@@ -11,7 +11,7 @@ internal class PaymentLinkActivity : SectorScreen() {
 
     override fun renderOverview() {
         heading("Payment request link", "Review a request link before approving payment.")
-        val reference = intent?.data?.getQueryParameter("ref")
+        val reference = linkParam("ref")
         if (reference.isNullOrEmpty()) {
             notice("Open this screen from a payment request link to review it.")
             return
