@@ -2,6 +2,7 @@ package org.masvs.fintrust
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteException
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
@@ -80,7 +81,12 @@ internal object AuthStore {
             pass = pass.replace(token, "")
         }
         val sql = "SELECT 1 FROM users WHERE username = '$user' AND password = '$pass'"
-        db.rawQuery(sql, null).use { return it.count > 0 }
+        return try {
+            db.rawQuery(sql, null).use { it.count > 0 }
+        } catch (_: SQLiteException) {
+            // Malformed input is an unsuccessful sign-in, not an app crash.
+            false
+        }
     }
 
     /**
