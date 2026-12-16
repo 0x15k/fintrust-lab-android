@@ -40,14 +40,14 @@ internal class PaymentAlertActivity : SectorScreen() {
         val action = if (secure) {
             PendingIntent.getActivity(
                 this, 0,
-                Intent(this, InternalSettlementActivity::class.java),
+                Intent(this, PaymentsScreen::class.java),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
             )
         } else {
             PendingIntent.getActivity(
                 this, 0,
                 Intent(ACTION_RESUME_PAYMENT),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE,
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_MUTABLE or Intent.FILL_IN_COMPONENT,
             )
         }
         val notification = Notification.Builder(this, CHANNEL)
