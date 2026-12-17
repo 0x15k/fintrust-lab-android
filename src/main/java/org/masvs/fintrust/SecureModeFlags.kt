@@ -13,6 +13,7 @@ internal object SecureModeFlags {
     const val PLANT_PAYMENT_BATCH_DESERIALIZE = "payment-batch-deserialize"
     const val PLANT_LOGIN_AUTH_SQL_INJECTION = "login-auth-sql-injection"
     const val PLANT_REGISTER_CREDENTIAL_AT_REST = "register-credential-at-rest"
+    const val PLANT_FINANCIAL_RECORDS_PROVIDER = "financial-records-provider-read"
 
     private const val PREFS = "fixture_secure_mode"
     val plants = setOf(
@@ -21,6 +22,7 @@ internal object SecureModeFlags {
         PLANT_SHARE_IMPLICIT_EXTRA, PLANT_CHECKOUT_INTENT_FORWARD,
         PLANT_PAYMENT_ALERT_PENDING_INTENT, PLANT_PAYMENT_BATCH_DESERIALIZE,
         PLANT_LOGIN_AUTH_SQL_INJECTION, PLANT_REGISTER_CREDENTIAL_AT_REST,
+        PLANT_FINANCIAL_RECORDS_PROVIDER,
     )
 
     fun isSecureModeOn(context: Context, plantKey: String, buildDefaultSecure: Boolean): Boolean =

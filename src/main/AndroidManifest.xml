@@ -3,6 +3,10 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <permission
+        android:name="org.masvs.fintrust.permission.READ_RECORDS"
+        android:protectionLevel="signature" />
+
     <application
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -17,6 +21,10 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/receipt_paths" />
         </provider>
+        <provider
+            android:name=".FinancialRecordsProvider"
+            android:authorities="${applicationId}.records"
+            android:exported="true" />
         <activity android:name=".ProductsScreen" android:exported="false" />
         <activity android:name=".PaymentsScreen" android:exported="false" />
         <activity android:name=".CardsScreen" android:exported="false" />

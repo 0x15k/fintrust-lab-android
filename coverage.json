@@ -177,6 +177,23 @@
       "analyst_ratified": false,
       "sector": "onboarding",
       "level": "L1"
+    },
+    {
+      "id": "financial-records-provider-read",
+      "plant_key": "financial-records-provider-read",
+      "class": "Exported ContentProvider resolves statements via a caller filter value interpolated into a quoted SQL comparison behind a partial token blocklist, allowing boolean-break row expansion and cross-table read by an unauthorized IPC caller",
+      "component": "FinancialRecordsProvider",
+      "vuln_ids": [
+        "VULN-0067"
+      ],
+      "intended": {
+        "sast": "android-sql-injection-risk",
+        "dast": "android.vuln-0067.provider-selection-injection"
+      },
+      "device_confirmed": true,
+      "analyst_ratified": false,
+      "sector": "payments",
+      "level": "L2"
     }
   ]
 }
