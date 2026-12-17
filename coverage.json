@@ -29,7 +29,7 @@
         "VULN-0094"
       ],
       "intended": {
-        "sast": "android-debug-detection",
+        "sast": "high_signal:android-high-signal",
         "dast": "android.vuln-0094.debug-detection-bypass"
       },
       "device_confirmed": false,
@@ -84,7 +84,7 @@
         "VULN-0050"
       ],
       "intended": {
-        "sast": "android-implicit-intent-receiver",
+        "sast": "high_signal:implicit-intent-receiver-scan",
         "dast": "android.vuln-0073.implicit-extra-persistence"
       },
       "device_confirmed": false,
@@ -136,7 +136,7 @@
         "VULN-0066"
       ],
       "intended": {
-        "sast": "android-unsafe-deserialization",
+        "sast": "android-untrusted-deserialization",
         "dast": "android.vuln-0066.deserialization-differential"
       },
       "device_confirmed": false,
