@@ -8,15 +8,16 @@ existing vulnerability behavior.
 
 ## Platforms
 
-- **Android:** source and pinned build in [`android/`](android/). With the JDK
+- **Android:** source and pinned build at the repository root. With the JDK
   and Android SDK versions listed below, run `bash ci/build_debug.sh
   /path/to/lab-debug.apk` from the repository root. The script performs a clean
   Gradle build, normalizes ZIP ordering and timestamps, aligns, signs with the
-  test key, and verifies the APK signature. `android/gradlew assembleDebug`
+  test key, and verifies the APK signature. `./gradlew assembleDebug`
   alone produces an intermediate AGP debug APK; use the script for the
   reproducible artifact.
-- **iOS:** [`ios/README.md`](ios/README.md) describes the planned parity target.
-  There is no iOS app or IPA to build yet.
+- **iOS:** the planned parity target lives in a **separate** repo
+  (`fintrust-lab-ios`), created when the iOS app is written. There is no iOS app
+  or IPA yet.
 
 Android pins: AGP **8.13.2**, Gradle **8.13**, Eclipse Temurin JDK
 **17.0.17+10**, Kotlin plugin **2.2.21**, compile SDK **36**, target SDK
@@ -28,7 +29,7 @@ extraction.
 
 ## Ground truth and consumption
 
-[`ground-truth/android/coverage.json`](ground-truth/android/coverage.json) is
+[`ground-truth/coverage.json`](ground-truth/coverage.json) is
 the detection authority for planted Android scenarios and their stated
 confirmation status. [`ground-truth/VULN_FLOW_MAP.md`](ground-truth/VULN_FLOW_MAP.md)
 records flow placement and design intent, including prospective work; it is
@@ -41,5 +42,5 @@ consume this repository's source. An eventual iOS fixture uses the same
 artifact-and-digest contract once an iOS lab exists. A digest identifies one
 exact binary; recompute and record it for every published lab artifact.
 
-The debug signing key in `android/tools/sign/` is public test material with no
+The debug signing key in `tools/sign/` is public test material with no
 production security value. Never use it for production distribution.

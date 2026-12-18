@@ -23,8 +23,8 @@ export SOURCE_DATE_EPOCH=0
 export TZ=UTC
 export LC_ALL=C
 umask 022
-(cd "$repo_root/android" && ./gradlew --no-daemon --no-build-cache --no-configuration-cache clean assembleDebug)
-set -- "$repo_root"/android/build/outputs/apk/debug/*-debug.apk
+(cd "$repo_root" && ./gradlew --no-daemon --no-build-cache --no-configuration-cache clean assembleDebug)
+set -- "$repo_root"/build/outputs/apk/debug/*-debug.apk
 if [ "$#" -ne 1 ] || [ ! -f "$1" ]; then
     echo "Expected exactly one AGP debug APK" >&2
     exit 1
@@ -33,4 +33,4 @@ python3 "$repo_root/ci/reproducible_apk.py" \
     --input "$1" \
     --output "$output_apk" \
     --build-tools "$build_tools" \
-    --keystore "$repo_root/android/tools/sign/lab-debug.p12"
+    --keystore "$repo_root/tools/sign/lab-debug.p12"
