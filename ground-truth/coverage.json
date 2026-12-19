@@ -2,6 +2,7 @@
   "schema_version": 1,
   "description": "FinTrust owned-lab discovery-method manifest. Same-component secure-mode model (flag OFF = vulnerable, ON = secure); no guarded twins. `intended` is design intent (SAST rule/check id and/or DAST technique id). Measured capability is derived at report time by ownlab_coverage.py from check_registry / semgrep / android_techniques.json. Generic lab only (org.masvs.*); no client/target literals.",
   "lab_package": "org.masvs.fintrust",
+  "control_components": [".SecureModeControlReceiver"],
   "plants": [
     {
       "id": "payment-biometric-gate",
